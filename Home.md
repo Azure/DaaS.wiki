@@ -11,6 +11,6 @@ For DAAS to work smoothly, all the below requirements must be met. The Diagnose 
 - Since DaasRunner is a continuous web job, the **[Always On](https://docs.microsoft.com/en-us/azure/azure-functions/functions-scale#always-on)** option for the app should be enabled
 -  [Local Cache](https://docs.microsoft.com/en-us/azure/app-service/overview-local-cache) should be turned OFF. With local cache enabled, you cannot invoke the Diagnostic Tools via Autohealing and you will see inconsistent experience when using the diagnostic tools even manually. The current workaround is to either disable Local Cache or switch to [Run your app from a Zip Package](https://docs.microsoft.com/en-us/azure/app-service/deploy-run-package).
 
-## Identifying the current DAAS version
+## Identifying the current DaaS version
 You can check the latest version by going to `D:\Program Files (x86)\SiteExtensions\DaaS` folder from the KUDU console for the web app.
 

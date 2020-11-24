@@ -1,0 +1,4 @@
+## Why does the DaasRunner webjob keep coming back ?
+The DaaS webjob is installed each time the DaaS site extension is started (whenever the `Application_Start `method of the DaaS site extension is called). If you deleted the DaaS webjob, the webjob may get re-created if you visit the **Diagnose and Solve** blade for your app because **Diagnose and Solve Portal** keeps calling the DaaS site extension periodically to check for new diagnostic sessions. 
+
+> It should be noted that the DaaSRunner webjob is mostly sitting idle and doing nothing. Only when a diagnostic session (like CPU Monitoring session) or a manual data collection session (like Profiler, Memory dump, etc.) is invoked, the DaasRunner wakes up and starts collecting data required by that session so it is totally harmless to leave the DaasRunner Webjob in a running state.  

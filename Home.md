@@ -1,5 +1,5 @@
 ## What is DaaS ?
-DaaS (**D**iagnostics **A**s **A** **S**ervice) is a pre-installed site extension installed on Azure App Service Windows instances. It is installed in `%ProgramFiles(x86)%\SiteExtensions\DAAS` folder on the instances serving your web apps and it provides API's that are used by the Diagnose and Solve portal to run different Diagnostic tools like CLR Profiler, CPU Monitoring, Memory Dumps, Java Flight Recorder traces etc. 
+DaaS (**D**iagnostics **A**s **A** **S**ervice) is a pre-installed site extension installed on Azure App Service Windows instances. It is installed in `%ProgramFiles(x86)%\SiteExtensions\DAAS` folder on the instances serving your web apps and it provides API's that are used by the Diagnose and Solve portal to run different Diagnostic tools like CLR Profiler, CPU Monitoring, Memory Dumps, Java Flight Recorder, etc. 
 
 There are two parts to DaaS :-
 1. The DaaS Site Extension - The DAAS Site extension serves requests to all the DAAS API invoked via Diagnose and Solve Portal.
@@ -15,4 +15,6 @@ For DaaS to work smoothly, all the below requirements must be met. The Diagnose 
 You can check the latest version by going to `D:\Program Files (x86)\SiteExtensions\DaaS` folder from the KUDU console for the web app.
 
 ## Why does the DaasRunner webjob keep coming back ?
-The DaaS webjob is installed each time the DaaS site extension is started (whenever the `Application_Start `method of the DaaS site extension is called). If you deleted the DaaS webjob, it is possible that the web job will get re-created if you visit the **Diagnose and Solve** blade for your app because **Diagnose and Solve Portal** keeps calling the DaaS site extension periodically to check for new diagnostic sessions. It should be noted that the DaaSRunner webjob is mostly sitting idle and doing nothing. Only when a diagnostic session (like CPU Monitoring session) or a manual data collection session (like Profiler, Memory dump etc.) is invoked, the DaasRunner wakes up and starts collecting data required by that session so it is totally harmless to leave the DaasRunner Webjob in a running state.  
+The DaaS webjob is installed each time the DaaS site extension is started (whenever the `Application_Start `method of the DaaS site extension is called). If you deleted the DaaS webjob, it is possible that the web job will get re-created if you visit the **Diagnose and Solve** blade for your app because **Diagnose and Solve Portal** keeps calling the DaaS site extension periodically to check for new diagnostic sessions. 
+
+> It should be noted that the DaaSRunner webjob is mostly sitting idle and doing nothing. Only when a diagnostic session (like CPU Monitoring session) or a manual data collection session (like Profiler, Memory dump, etc.) is invoked, the DaasRunner wakes up and starts collecting data required by that session so it is totally harmless to leave the DaasRunner Webjob in a running state.  

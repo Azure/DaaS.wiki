@@ -13,8 +13,3 @@ For DaaS to work smoothly, all the below requirements must be met. The Diagnose 
 
 ## Identifying the current DaaS version
 You can check the latest version by going to `D:\Program Files (x86)\SiteExtensions\DaaS` folder from the KUDU console for the web app.
-
-## Why does the DaasRunner webjob keep coming back ?
-The DaaS webjob is installed each time the DaaS site extension is started (whenever the `Application_Start `method of the DaaS site extension is called). If you deleted the DaaS webjob, the webjob may get re-created if you visit the **Diagnose and Solve** blade for your app because **Diagnose and Solve Portal** keeps calling the DaaS site extension periodically to check for new diagnostic sessions. 
-
-> It should be noted that the DaaSRunner webjob is mostly sitting idle and doing nothing. Only when a diagnostic session (like CPU Monitoring session) or a manual data collection session (like Profiler, Memory dump, etc.) is invoked, the DaasRunner wakes up and starts collecting data required by that session so it is totally harmless to leave the DaasRunner Webjob in a running state.  
